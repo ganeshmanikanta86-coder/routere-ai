@@ -1,0 +1,601 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function userDocExists() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function hasRole(role) {
+      return isAuthenticated() && (
+        request.auth.token.role == role ||
+        (userDocExists() && getUserRole() == role)
+      );
+    }
+
+    function isAdmin() {
+      return hasRole('ADMIN');
+    }
+
+    function isBusinessOwner() {
+      return hasRole('BUSINESS_OWNER');
+    }
+
+    function isTransportProvider() {
+      return hasRole('TRANSPORT_PROVIDER');
+    }
+
+    function isDriver() {
+      return hasRole('DRIVER');
+    }
+
+    function isPublicRegistrationRole(role) {
+      return role in ['BUSINESS_OWNER', 'TRANSPORT_PROVIDER', 'DRIVER'];
+    }
+
+    function isValidLanguage(lang) {
+      return lang in ['en', 'te', 'hi'];
+    }
+
+    function isValidAccountStatus(status) {
+      return status in ['ACTIVE', 'PENDING_VERIFICATION', 'SUSPENDED'];
+    }
+
+    function isValidShipmentStatus(status) {
+      return status in [
+        'draft',
+        'open',
+        'quotation_received',
+        'booked',
+        'in_transit',
+        'delivered',
+        'cancelled'
+      ];
+    }
+
+    function isValidQuotationStatus(status) {
+      return status in ['pending', 'accepted', 'rejected', 'withdrawn'];
+    }
+
+    function isValidBookingStatus(status) {
+      return status in [
+        'confirmed',
+        'provider_assigned',
+        'picked_up',
+        'in_transit',
+        'delivered',
+        'cancelled'
+      ];
+    }
+
+    function hasRequiredBaseUserFields(data, uid) {
+      return data.keys().hasAll([
+          'uid',
+          'fullName',
+          'email',
+          'phone',
+          'role',
+          'preferredLanguage',
+          'accountStatus',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.uid == uid &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+        data.email is string && data.email == request.auth.token.email &&
+        data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 20 &&
+        isValidLanguage(data.preferredLanguage) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // ---------------------------------------------------------
+    // USERS COLLECTION
+    // ---------------------------------------------------------
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      allow create: if isOwner(uid) &&
+        hasRequiredBaseUserFields(request.resource.data, uid) &&
+        isPublicRegistrationRole(request.resource.data.role) &&
+        request.resource.data.accountStatus == 'ACTIVE';
+
+      allow update: if (
+        isOwner(uid) &&
+        request.resource.data.uid == resource.data.uid &&
+        request.resource.data.role == resource.data.role &&
+        request.resource.data.email == resource.data.email &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.accountStatus == resource.data.accountStatus &&
+        request.resource.data.fullName is string && request.resource.data.fullName.size() >= 2 &&
+        request.resource.data.phone is string && request.resource.data.phone.size() >= 7 &&
+        isValidLanguage(request.resource.data.preferredLanguage) &&
+        request.resource.data.updatedAt is timestamp
+      ) || (
+        isAdmin() &&
+        isValidAccountStatus(request.resource.data.accountStatus) &&
+        request.resource.data.uid == resource.data.uid &&
+        request.resource.data.updatedAt is timestamp
+      );
+
+      allow delete: if false;
+    }
+
+    // ---------------------------------------------------------
+    // PROVIDERS COLLECTION
+    // Public company metadata + admin-controlled verificationStatus
+    // ---------------------------------------------------------
+    match /providers/{providerUid} {
+      allow read: if isAuthenticated();
+
+      allow create: if isOwner(providerUid) &&
+        isTransportProvider() &&
+        request.resource.data.uid == providerUid &&
+        request.resource.data.companyName is string &&
+        request.resource.data.companyName.size() >= 2 &&
+        request.resource.data.ownerName is string &&
+        request.resource.data.ownerName.size() >= 2 &&
+        request.resource.data.verificationStatus == 'pending' &&
+        !('ratingAverage' in request.resource.data) &&
+        !('ratingCount' in request.resource.data) &&
+        request.resource.data.createdAt is timestamp &&
+        request.resource.data.updatedAt is timestamp;
+
+      allow update: if (
+        isOwner(providerUid) &&
+        isTransportProvider() &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'uid',
+          'createdAt',
+          'verificationStatus',
+          'ratingAverage',
+          'ratingCount'
+        ]) &&
+        request.resource.data.updatedAt is timestamp
+      ) || (
+        isAdmin() &&
+        request.resource.data.uid == resource.data.uid &&
+        request.resource.data.verificationStatus in ['pending', 'verified', 'rejected'] &&
+        request.resource.data.updatedAt is timestamp
+      );
+
+      allow delete: if false;
+    }
+
+    // ---------------------------------------------------------
+    // DRIVER PROFILES ROSTER (Registered Corridor Drivers)
+    // ---------------------------------------------------------
+    match /driverProfiles/{driverUid} {
+      allow read: if isAuthenticated() && (
+        isOwner(driverUid) ||
+        isTransportProvider() ||
+        isAdmin()
+      );
+
+      allow create, update: if isOwner(driverUid) &&
+        isDriver() &&
+        request.resource.data.uid == driverUid &&
+        request.resource.data.fullName is string &&
+        request.resource.data.fullName.size() >= 2 &&
+        request.resource.data.phone is string &&
+        request.resource.data.phone.size() >= 7 &&
+        request.resource.data.licenseNumber is string &&
+        request.resource.data.updatedAt is timestamp;
+
+      allow delete: if false;
+    }
+
+    // ---------------------------------------------------------
+    // VEHICLES COLLECTION
+    // ---------------------------------------------------------
+    match /vehicles/{vehicleId} {
+      allow read: if isAuthenticated() && (
+        resource.data.providerUid == request.auth.uid ||
+        isBusinessOwner() ||
+        isAdmin()
+      );
+
+      allow create: if isTransportProvider() &&
+        request.resource.data.providerUid == request.auth.uid &&
+        request.resource.data.registrationNumber is string &&
+        request.resource.data.registrationNumber.size() >= 4 &&
+        request.resource.data.maxLoadCapacityKg is number &&
+        request.resource.data.maxLoadCapacityKg > 0 &&
+        request.resource.data.createdAt is timestamp &&
+        request.resource.data.updatedAt is timestamp;
+
+      allow update: if isTransportProvider() &&
+        resource.data.providerUid == request.auth.uid &&
+        request.resource.data.providerUid == resource.data.providerUid &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.maxLoadCapacityKg is number &&
+        request.resource.data.maxLoadCapacityKg > 0 &&
+        request.resource.data.updatedAt is timestamp;
+
+      allow delete: if false;
+    }
+
+    // ---------------------------------------------------------
+    // SHIPMENTS COLLECTION (Public Cargo Request Data)
+    // Private street addresses and contact info live in /privateDetails/contact
+    // ---------------------------------------------------------
+    match /shipments/{shipmentId} {
+      // Owners read all their shipments; Admins read all;
+      // Providers can read eligible marketplace shipments or shipments they are booked on.
+      allow read: if isAuthenticated() && (
+        resource.data.businessOwnerUid == request.auth.uid ||
+        isAdmin() ||
+        (
+          isTransportProvider() && (
+            resource.data.status in ['open', 'quotation_received'] ||
+            (
+              resource.data.activeBookingId != null &&
+              exists(/databases/$(database)/documents/bookings/$(resource.data.activeBookingId)) &&
+              get(/databases/$(database)/documents/bookings/$(resource.data.activeBookingId)).data.providerUid == request.auth.uid
+            )
+          )
+        ) ||
+        (
+          isDriver() &&
+          resource.data.activeBookingId != null &&
+          exists(/databases/$(database)/documents/bookings/$(resource.data.activeBookingId)) &&
+          get(/databases/$(database)/documents/bookings/$(resource.data.activeBookingId)).data.assignedDriverUid == request.auth.uid
+        )
+      );
+
+      allow create: if isBusinessOwner() &&
+        request.resource.data.businessOwnerUid == request.auth.uid &&
+        request.resource.data.status in ['draft', 'open'] &&
+        request.resource.data.acceptedQuotationId == null &&
+        request.resource.data.activeBookingId == null &&
+        request.resource.data.weightKg is number &&
+        request.resource.data.weightKg > 0 &&
+        request.resource.data.packageCount is number &&
+        request.resource.data.packageCount >= 1 &&
+        request.resource.data.createdAt is timestamp &&
+        request.resource.data.updatedAt is timestamp;
+
+      allow update: if (
+        // 1. Business Owner managing own shipment
+        isBusinessOwner() &&
+        resource.data.businessOwnerUid == request.auth.uid &&
+        request.resource.data.businessOwnerUid == resource.data.businessOwnerUid &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        isValidShipmentStatus(request.resource.data.status) &&
+        request.resource.data.updatedAt is timestamp &&
+        (
+          // Edit or publish/cancel while still unbooked
+          (
+            resource.data.status in ['draft', 'open', 'quotation_received'] &&
+            request.resource.data.status in ['draft', 'open', 'quotation_received', 'cancelled'] &&
+            request.resource.data.activeBookingId == null &&
+            request.resource.data.acceptedQuotationId == null &&
+            request.resource.data.weightKg is number && request.resource.data.weightKg > 0
+          ) ||
+          // Atomic transition to 'booked' when creating the single active booking
+          (
+            resource.data.status in ['open', 'quotation_received'] &&
+            resource.data.activeBookingId == null &&
+            request.resource.data.status == 'booked' &&
+            request.resource.data.activeBookingId is string &&
+            request.resource.data.acceptedQuotationId is string &&
+            existsAfter(/databases/$(database)/documents/bookings/$(request.resource.data.activeBookingId)) &&
+            getAfter(/databases/$(database)/documents/bookings/$(request.resource.data.activeBookingId)).data.shipmentId == shipmentId &&
+            getAfter(/databases/$(database)/documents/bookings/$(request.resource.data.activeBookingId)).data.selectedQuotationId == request.resource.data.acceptedQuotationId
+          ) ||
+          // Cancel booked shipment atomically when cancelling its active booking before pickup
+          (
+            resource.data.status == 'booked' &&
+            resource.data.activeBookingId != null &&
+            request.resource.data.status == 'cancelled' &&
+            request.resource.data.activeBookingId == resource.data.activeBookingId &&
+            request.resource.data.acceptedQuotationId == resource.data.acceptedQuotationId &&
+            getAfter(/databases/$(database)/documents/bookings/$(resource.data.activeBookingId)).data.status == 'cancelled'
+          )
+        )
+      ) || (
+        // 2. Transport Provider moves 'open' -> 'quotation_received' only when submitting a quotation
+        isTransportProvider() &&
+        resource.data.status in ['open', 'quotation_received'] &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        request.resource.data.status == 'quotation_received' &&
+        request.resource.data.updatedAt is timestamp
+      ) || (
+        // 3. Assigned Provider or Assigned Driver advancing booked shipment transit status in sync with booking update
+        (isTransportProvider() || isDriver()) &&
+        resource.data.activeBookingId != null &&
+        exists(/databases/$(database)/documents/bookings/$(resource.data.activeBookingId)) &&
+        (
+          get(/databases/$(database)/documents/bookings/$(resource.data.activeBookingId)).data.providerUid == request.auth.uid ||
+          get(/databases/$(database)/documents/bookings/$(resource.data.activeBookingId)).data.assignedDriverUid == request.auth.uid
+        ) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        (
+          (resource.data.status == 'booked' && request.resource.data.status == 'in_transit') ||
+          (resource.data.status == 'in_transit' && request.resource.data.status == 'delivered')
+        ) &&
+        request.resource.data.updatedAt is timestamp
+      );
+
+      allow delete: if false;
+
+      // Private shipment contact & exact street addresses
+      match /privateDetails/{docId} {
+        allow read: if isAuthenticated() && (
+          get(/databases/$(database)/documents/shipments/$(shipmentId)).data.businessOwnerUid == request.auth.uid ||
+          isAdmin() ||
+          (
+            (isTransportProvider() || isDriver()) &&
+            get(/databases/$(database)/documents/shipments/$(shipmentId)).data.activeBookingId != null &&
+            (
+              get(/databases/$(database)/documents/bookings/$(get(/databases/$(database)/documents/shipments/$(shipmentId)).data.activeBookingId)).data.providerUid == request.auth.uid ||
+              get(/databases/$(database)/documents/bookings/$(get(/databases/$(database)/documents/shipments/$(shipmentId)).data.activeBookingId)).data.assignedDriverUid == request.auth.uid
+            )
+          )
+        );
+
+        allow create, update: if isBusinessOwner() &&
+          docId == 'contact' &&
+          request.resource.data.shipmentId == shipmentId &&
+          request.resource.data.businessOwnerUid == request.auth.uid &&
+          getAfter(/databases/$(database)/documents/shipments/$(shipmentId)).data.businessOwnerUid == request.auth.uid &&
+          request.resource.data.pickupAddress is string &&
+          request.resource.data.destinationAddress is string &&
+          request.resource.data.contactPerson is string &&
+          request.resource.data.contactPhone is string &&
+          request.resource.data.updatedAt is timestamp;
+
+        allow delete: if false;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // QUOTATIONS COLLECTION
+    // ---------------------------------------------------------
+    match /quotations/{quotationId} {
+      allow read: if isAuthenticated() && (
+        resource.data.providerUid == request.auth.uid ||
+        resource.data.businessOwnerUid == request.auth.uid ||
+        isAdmin()
+      );
+
+      allow create: if isTransportProvider() &&
+        request.resource.data.providerUid == request.auth.uid &&
+        request.resource.data.status == 'pending' &&
+        request.resource.data.offeredPrice is number &&
+        request.resource.data.offeredPrice > 0 &&
+        request.resource.data.additionalCharges is number &&
+        request.resource.data.additionalCharges >= 0 &&
+        request.resource.data.totalPrice == request.resource.data.offeredPrice + request.resource.data.additionalCharges &&
+        exists(/databases/$(database)/documents/shipments/$(request.resource.data.shipmentId)) &&
+        get(/databases/$(database)/documents/shipments/$(request.resource.data.shipmentId)).data.status in ['open', 'quotation_received'] &&
+        get(/databases/$(database)/documents/shipments/$(request.resource.data.shipmentId)).data.businessOwnerUid == request.resource.data.businessOwnerUid &&
+        exists(/databases/$(database)/documents/vehicles/$(request.resource.data.vehicleId)) &&
+        get(/databases/$(database)/documents/vehicles/$(request.resource.data.vehicleId)).data.providerUid == request.auth.uid &&
+        get(/databases/$(database)/documents/vehicles/$(request.resource.data.vehicleId)).data.isActive == true &&
+        request.resource.data.createdAt is timestamp &&
+        request.resource.data.updatedAt is timestamp;
+
+      allow update: if (
+        // 1. Provider editing or withdrawing ONLY while quotation is still 'pending'
+        isTransportProvider() &&
+        resource.data.providerUid == request.auth.uid &&
+        resource.data.status == 'pending' &&
+        request.resource.data.status in ['pending', 'withdrawn'] &&
+        request.resource.data.providerUid == resource.data.providerUid &&
+        request.resource.data.shipmentId == resource.data.shipmentId &&
+        request.resource.data.businessOwnerUid == resource.data.businessOwnerUid &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.offeredPrice is number && request.resource.data.offeredPrice > 0 &&
+        request.resource.data.additionalCharges is number && request.resource.data.additionalCharges >= 0 &&
+        request.resource.data.totalPrice == request.resource.data.offeredPrice + request.resource.data.additionalCharges &&
+        request.resource.data.updatedAt is timestamp
+      ) || (
+        // 2. Business Owner accepting or rejecting a pending quotation without altering its price/terms
+        isBusinessOwner() &&
+        resource.data.businessOwnerUid == request.auth.uid &&
+        resource.data.status == 'pending' &&
+        request.resource.data.status in ['accepted', 'rejected'] &&
+        request.resource.data.providerUid == resource.data.providerUid &&
+        request.resource.data.shipmentId == resource.data.shipmentId &&
+        request.resource.data.businessOwnerUid == resource.data.businessOwnerUid &&
+        request.resource.data.vehicleId == resource.data.vehicleId &&
+        request.resource.data.offeredPrice == resource.data.offeredPrice &&
+        request.resource.data.additionalCharges == resource.data.additionalCharges &&
+        request.resource.data.totalPrice == resource.data.totalPrice &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.updatedAt is timestamp &&
+        (
+          request.resource.data.status == 'rejected' ||
+          (
+            request.resource.data.status == 'accepted' &&
+            getAfter(/databases/$(database)/documents/shipments/$(resource.data.shipmentId)).data.acceptedQuotationId == quotationId &&
+            getAfter(/databases/$(database)/documents/shipments/$(resource.data.shipmentId)).data.status == 'booked'
+          )
+        )
+      );
+
+      allow delete: if false;
+    }
+
+    // ---------------------------------------------------------
+    // BOOKINGS COLLECTION
+    // ---------------------------------------------------------
+    match /bookings/{bookingId} {
+      allow read: if isAuthenticated() && (
+        resource.data.businessOwnerUid == request.auth.uid ||
+        resource.data.providerUid == request.auth.uid ||
+        resource.data.assignedDriverUid == request.auth.uid ||
+        isAdmin()
+      );
+
+      allow create: if isBusinessOwner() &&
+        request.resource.data.businessOwnerUid == request.auth.uid &&
+        request.resource.data.status == 'confirmed' &&
+        exists(/databases/$(database)/documents/shipments/$(request.resource.data.shipmentId)) &&
+        get(/databases/$(database)/documents/shipments/$(request.resource.data.shipmentId)).data.businessOwnerUid == request.auth.uid &&
+        get(/databases/$(database)/documents/shipments/$(request.resource.data.shipmentId)).data.status in ['open', 'quotation_received'] &&
+        get(/databases/$(database)/documents/shipments/$(request.resource.data.shipmentId)).data.activeBookingId == null &&
+        exists(/databases/$(database)/documents/quotations/$(request.resource.data.selectedQuotationId)) &&
+        get(/databases/$(database)/documents/quotations/$(request.resource.data.selectedQuotationId)).data.shipmentId == request.resource.data.shipmentId &&
+        get(/databases/$(database)/documents/quotations/$(request.resource.data.selectedQuotationId)).data.status == 'pending' &&
+        get(/databases/$(database)/documents/quotations/$(request.resource.data.selectedQuotationId)).data.providerUid == request.resource.data.providerUid &&
+        get(/databases/$(database)/documents/quotations/$(request.resource.data.selectedQuotationId)).data.vehicleId == request.resource.data.selectedVehicleId &&
+        get(/databases/$(database)/documents/quotations/$(request.resource.data.selectedQuotationId)).data.totalPrice == request.resource.data.finalAgreedPrice &&
+        getAfter(/databases/$(database)/documents/shipments/$(request.resource.data.shipmentId)).data.status == 'booked' &&
+        getAfter(/databases/$(database)/documents/shipments/$(request.resource.data.shipmentId)).data.activeBookingId == bookingId &&
+        getAfter(/databases/$(database)/documents/quotations/$(request.resource.data.selectedQuotationId)).data.status == 'accepted' &&
+        request.resource.data.createdAt is timestamp &&
+        request.resource.data.updatedAt is timestamp;
+
+      allow update: if isAuthenticated() &&
+        isValidBookingStatus(request.resource.data.status) &&
+        request.resource.data.shipmentId == resource.data.shipmentId &&
+        request.resource.data.selectedQuotationId == resource.data.selectedQuotationId &&
+        request.resource.data.businessOwnerUid == resource.data.businessOwnerUid &&
+        request.resource.data.providerUid == resource.data.providerUid &&
+        request.resource.data.selectedVehicleId == resource.data.selectedVehicleId &&
+        request.resource.data.finalAgreedPrice == resource.data.finalAgreedPrice &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.updatedAt is timestamp &&
+        (
+          (
+            isTransportProvider() &&
+            resource.data.providerUid == request.auth.uid &&
+            (
+              (resource.data.status == 'confirmed' && request.resource.data.status == 'provider_assigned') ||
+              (resource.data.status == 'provider_assigned' && request.resource.data.status == 'picked_up') ||
+              (resource.data.status == 'picked_up' && request.resource.data.status == 'in_transit') ||
+              (resource.data.status == 'in_transit' && request.resource.data.status == 'delivered') ||
+              (resource.data.status == 'provider_assigned' && request.resource.data.status == 'provider_assigned')
+            )
+          ) ||
+          (
+            isDriver() &&
+            resource.data.assignedDriverUid == request.auth.uid &&
+            request.resource.data.assignedDriverUid == resource.data.assignedDriverUid &&
+            (
+              (resource.data.status == 'provider_assigned' && request.resource.data.status == 'picked_up') ||
+              (resource.data.status == 'picked_up' && request.resource.data.status == 'in_transit') ||
+              (resource.data.status == 'in_transit' && request.resource.data.status == 'delivered')
+            )
+          ) ||
+          (
+            isBusinessOwner() &&
+            resource.data.businessOwnerUid == request.auth.uid &&
+            resource.data.status in ['confirmed', 'provider_assigned'] &&
+            request.resource.data.status == 'cancelled'
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // ---------------------------------------------------------
+    // PHASE 4 INTELLIGENCE & SETTINGS COLLECTIONS
+    // ---------------------------------------------------------
+    match /logisticsSettings/{settingId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAdmin() &&
+        request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+    }
+
+    match /routeCalculations/{calcId} {
+      allow read: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid || isAdmin()
+      );
+      allow create: if isAuthenticated() &&
+        request.resource.data.userId == request.auth.uid &&
+        request.resource.data.routingProvider is string &&
+        request.resource.data.distanceKm is number &&
+        request.resource.data.distanceKm > 0 &&
+        request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
+
+    match /costEstimates/{estimateId} {
+      allow read: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid || isAdmin()
+      );
+      allow create: if isAuthenticated() &&
+        request.resource.data.userId == request.auth.uid &&
+        request.resource.data.totalEstimatedCost is number &&
+        request.resource.data.totalEstimatedCost >= 0 &&
+        request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
+
+    match /consolidationSuggestions/{suggestionId} {
+      allow read: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        request.auth.uid in resource.data.businessOwnerUids ||
+        resource.data.providerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isAuthenticated() &&
+        request.resource.data.userId == request.auth.uid &&
+        request.resource.data.approvalStatus == 'proposed' &&
+        request.resource.data.shipmentIds is list &&
+        request.resource.data.shipmentIds.size() >= 2 &&
+        request.resource.data.createdAt is timestamp;
+      allow update: if isAuthenticated() && (
+        request.auth.uid in resource.data.businessOwnerUids ||
+        resource.data.providerUid == request.auth.uid ||
+        isAdmin()
+      ) &&
+        request.resource.data.userId == resource.data.userId &&
+        request.resource.data.shipmentIds == resource.data.shipmentIds &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.approvalStatus in [
+          'proposed',
+          'owner_approved',
+          'provider_approved',
+          'declined'
+        ];
+      allow delete: if false;
+    }
+
+    match /returnLoadOpportunities/{oppId} {
+      allow read: if isAuthenticated() && (
+        resource.data.providerUid == request.auth.uid || isAdmin()
+      );
+      allow create: if isTransportProvider() &&
+        request.resource.data.providerUid == request.auth.uid &&
+        request.resource.data.shipmentId is string &&
+        request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
+
+    // ---------------------------------------------------------
+    // ADMIN AUDIT LOGS (Sensitive Admin Operations)
+    // ---------------------------------------------------------
+    match /adminAuditLogs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() &&
+        request.resource.data.adminUid == request.auth.uid &&
+        request.resource.data.action is string &&
+        request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
+
+    // Deny all undeclared collections by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,41 @@
+@theme {
+  --color-forest: #183D35;
+  --color-forest-deep: #102A24;
+  --color-forest-muted: #245248;
+
+  --color-sand: #E8E4D8;
+  --color-sand-light: #F3F0E7;
+  --color-ivory: #FAF8F3;
+
+  --color-terracotta: #D97745;
+  --color-terracotta-hover: #C26434;
+  --color-terracotta-soft: #F3DED2;
+
+  --color-charcoal: #28343A;
+  --color-charcoal-muted: #4A5860;
+  --color-hairline: #D5CFC1;
+
+  --font-display: 'Manrope', 'Noto Sans Telugu', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', 'Noto Sans Telugu', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --rr-forest: #183D35;
+  --rr-forest-deep: #102A24;
+  --rr-forest-muted: #245248;
+  --rr-sand: #E8E4D8;
+  --rr-sand-light: #F3F0E7;
+  --rr-ivory: #FAF8F3;
+  --rr-terracotta: #D97745;
+  --rr-terracotta-hover: #C26434;
+  --rr-terracotta-soft: #F3DED2;
+  --rr-charcoal: #28343A;
+  --rr-charcoal-muted: #4A5860;
+  --rr-hairline: #D5CFC1;
+
+  --rr-radius-sm: 0.375rem;
+  --rr-radius-md: 0.625rem;
+  --rr-radius-lg: 0.875rem;
+  --rr-focus-ring: 0 0 0 3px rgba(217, 119, 69, 0.32);
+}

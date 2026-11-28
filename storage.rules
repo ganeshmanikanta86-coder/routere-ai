@@ -1,0 +1,36 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.role == 'ADMIN';
+    }
+
+    function isAllowedVerificationFile() {
+      return request.resource != null &&
+        request.resource.size > 0 &&
+        request.resource.size <= 5 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/.*|application/pdf');
+    }
+
+    // Carrier and driver verification documents (strictly owner-scoped + admin read).
+    match /users/{uid}/documents/{fileName} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if isOwner(uid) && isAllowedVerificationFile();
+    }
+
+    // Deny all other Cloud Storage paths by default until Phase 3 shipment POD schemas are deployed.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

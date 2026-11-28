@@ -1,0 +1,1084 @@
+{
+  "common": {
+    "brandName": "RuralRoute AI",
+    "brandTagline": "Rural Freight Network",
+    "footerTagline": "Rural Freight Marketplace",
+    "backToHome": "Back to home",
+    "backToLanding": "Back to landing page",
+    "languageLabel": "Language",
+    "selectLanguage": "Select language",
+    "loading": "Loading...",
+    "signOut": "Sign out",
+    "goToDashboard": "Go to dashboard",
+    "statusActive": "ACTIVE",
+    "statusPending": "PENDING VERIFICATION",
+    "statusSuspended": "SUSPENDED"
+  },
+  "nav": {
+    "home": "Home",
+    "marketplace": "Marketplace",
+    "howItWorks": "How It Works",
+    "intelligence": "Intelligence",
+    "about": "About",
+    "signIn": "Sign In",
+    "getStarted": "Get Started",
+    "dashboard": "Dashboard",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
+  },
+  "footer": {
+    "description": "Connecting rural businesses, regional transport providers, and commercial drivers to compare quotations, consolidate partial loads, and coordinate reliable freight across rural and semi-urban India.",
+    "phaseBadge": "PHASE 2 · AUTHENTICATION, ROLES & MULTILINGUAL",
+    "columns": {
+      "marketplace": "Marketplace",
+      "participants": "Participants",
+      "access": "Access"
+    },
+    "links": {
+      "challenges": "Rural Logistics Challenges",
+      "howItWorks": "How It Works",
+      "corridorPreview": "Corridor Preview",
+      "intelligence": "Route Intelligence",
+      "businessOwners": "Business Owners",
+      "transportProviders": "Transport Providers",
+      "drivers": "Drivers",
+      "trackShipment": "Track Shipment",
+      "benefits": "Platform Benefits",
+      "about": "About RuralRoute AI",
+      "signIn": "Sign In",
+      "getStarted": "Get Started"
+    },
+    "copyright": "© {{year}} RuralRoute AI. All rights reserved.",
+    "paletteNote": "FOREST #183D35 · SAND #E8E4D8 · TERRACOTTA #D97745 · CHARCOAL #28343A"
+  },
+  "hero": {
+    "eyebrow": "RURAL & SEMI-URBAN INDIA FREIGHT NETWORK",
+    "headline": "Smarter Freight. Stronger Rural Connections.",
+    "subtitle": "Connect with reliable transport providers, compare freight quotations, optimise delivery routes and move goods across rural and semi-urban India.",
+    "primaryCta": "Explore Marketplace",
+    "secondaryCta": "List Your Fleet",
+    "trackingInputLabel": "Shipment tracking ID",
+    "trackingPlaceholder": "Enter shipment or waybill ID (e.g. RR-MH04-102)",
+    "trackingSubmit": "Track shipment",
+    "trackingCaption": "WAYBILL & CORRIDOR STATUS LOOKUP",
+    "trackingHint": "Status verification active · Live GPS connects in Phase 3",
+    "trackingEmptyError": "Enter a shipment or waybill ID to check status."
+  },
+  "challenges": {
+    "eyebrow": "LOGISTICS CHALLENGES IN RURAL INDIA",
+    "title": "Regional supply chains slow down between village mandis and highway corridors.",
+    "description": "While metropolitan freight relies on structured digital dispatch, semi-urban and rural India still face fragmented part-loads, empty return trips, and opaque phone-based brokerage.",
+    "photoCaptionLabel": "GROUND REALITY:",
+    "photoCaption": "Sub-truckload agricultural and wholesale freight waits at regional collection bays until compatible capacity is found.",
+    "items": [
+      {
+        "code": "CHALLENGE 01 · FRAGMENTATION",
+        "contextTag": "Mandis · FPOs · Rural MSMEs",
+        "title": "Small and mid-sized rural loads struggle to access scheduled trucks",
+        "description": "Farmer producer organisations, agro-processors, and town merchants often dispatch partial loads that cannot justify a full-truck charter, leaving goods delayed at village collection centres."
+      },
+      {
+        "code": "CHALLENGE 02 · EMPTY BACKHAULS",
+        "contextTag": "District Hubs · State Highways",
+        "title": "Inbound delivery vehicles return empty along district highways",
+        "description": "Trucks bringing consumer goods or agricultural inputs into semi-urban towns frequently travel back without return cargo because local shippers lack visibility into departing fleet capacity."
+      },
+      {
+        "code": "CHALLENGE 03 · OPAQUE QUOTES",
+        "contextTag": "Multi-Tier Intermediaries",
+        "title": "Informal phone brokering creates inconsistent rates and zero tracking",
+        "description": "Relying on fragmented phone calls makes comparing freight quotations difficult and leaves both senders and buyers without structured pickup confirmation or delivery milestones."
+      }
+    ]
+  },
+  "connection": {
+    "eyebrow": "HOW THE MARKETPLACE WORKS",
+    "title": "Connecting businesses and regional transport providers on one dispatch rail.",
+    "description": "RuralRoute AI replaces informal broker chains with structured load requests, transparent quotation comparison, and direct carrier assignment.",
+    "steps": [
+      {
+        "step": "STEP 01",
+        "tag": "Demand Input",
+        "title": "Businesses submit shipment requirements",
+        "detail": "Enter pickup village or mandi, drop-off hub, commodity type, weight or pallet count, and required dispatch window."
+      },
+      {
+        "step": "STEP 02",
+        "tag": "Route & Quote Pairing",
+        "title": "RuralRoute AI pairs corridors and quotations",
+        "detail": "Compatible partial loads along shared rural highways are matched with verified regional carriers so shippers can compare clear quotations."
+      },
+      {
+        "step": "STEP 03",
+        "tag": "Fleet Dispatch",
+        "title": "Transport providers dispatch assigned drivers",
+        "detail": "Carriers confirm capacity, assign a commercial driver, and coordinate structured loading and hub handoffs."
+      }
+    ]
+  },
+  "marketplacePreview": {
+    "eyebrow": "TRANSPORT MARKETPLACE PREVIEW",
+    "title": "Standardised rural corridors built for clear quotation comparison.",
+    "description": "Below is a structural preview of how RuralRoute AI formats regional routes, cargo classes, and carrier quotation options once live marketplace booking opens in Phase 3.",
+    "cta": "Join Marketplace",
+    "boardTitle": "CORRIDOR BOARD STRUCTURE · UI PREVIEW",
+    "boardNote": "SAMPLE CORRIDOR FORMATS (NO LIVE QUOTES YET)",
+    "columns": {
+      "templateId": "Template ID",
+      "lane": "Corridor Lane",
+      "cargo": "Cargo Profile",
+      "vehicle": "Vehicle Class",
+      "pricing": "Pricing Model"
+    },
+    "lanes": [
+      {
+        "corridorCode": "SAMPLE-MH-04",
+        "routeLabel": "Nashik Cluster -> Pune APMC",
+        "dispatchWindow": "Morning Window",
+        "cargoProfile": "Crated Produce · Ambient / Ventilated",
+        "vehicleClass": "Light Commercial Vehicle (LCV)",
+        "quoteStructure": "Shared Deck / Per-Kg Quote"
+      },
+      {
+        "corridorCode": "SAMPLE-MP-09",
+        "routeLabel": "Dewas Mandi -> Bhopal Logistics Hub",
+        "dispatchWindow": "Same-Day Departure",
+        "cargoProfile": "Bagged Grain & Pulses · Dry",
+        "vehicleClass": "Medium Duty Truck (ICV)",
+        "quoteStructure": "Multi-Stop Corridor Rate"
+      },
+      {
+        "corridorCode": "SAMPLE-AP-12",
+        "routeLabel": "Guntur Rural Yard -> Vijayawada Railhead",
+        "dispatchWindow": "Scheduled Evening Leg",
+        "cargoProfile": "Packaged Spices · Palletised",
+        "vehicleClass": "Closed Body Cargo Truck",
+        "quoteStructure": "Return-Leg Backhaul Rate"
+      }
+    ]
+  },
+  "intelligence": {
+    "eyebrow": "ROUTE INTELLIGENCE & LOAD CONSOLIDATION",
+    "title": "Routing designed around secondary highways, feeder roads, and return legs.",
+    "description": "Generic mapping tools treat rural roads like city grids. RuralRoute AI structures dispatch around road width, market-day congestion, and multi-shipper cargo compatibility.",
+    "captionLabel": "CORRIDOR SEQUENCING:",
+    "caption": "Consolidating nearby pickups along a single highway spine prevents redundant detour kilometres and improves carrier utilisation.",
+    "capabilities": [
+      {
+        "code": "ROUTE INTEL · 01",
+        "constraintTag": "Weight & Volume Fit",
+        "title": "Corridor-Based Load Consolidation",
+        "summary": "Clusters compatible shipments along shared state and district highways so multiple rural shippers share vehicle capacity without incompatible cargo mixing."
+      },
+      {
+        "code": "ROUTE INTEL · 02",
+        "constraintTag": "Feeder Road Geometry",
+        "title": "Practical Multi-Stop Pickup Sequencing",
+        "summary": "Orders farm-gate, mandi, and town-depot stops to minimise detours onto narrow feeder roads and simplify unloading order at destination hubs."
+      },
+      {
+        "code": "ROUTE INTEL · 03",
+        "constraintTag": "Backhaul Continuity",
+        "title": "Return-Leg Capacity Alignment",
+        "summary": "Surfaces scheduled inbound trucks nearing empty unloading so regional transport providers can quote outbound rural freight before leaving the district."
+      }
+    ]
+  },
+  "trackingDemo": {
+    "eyebrow": "SHIPMENT TRACKING DEMONSTRATION",
+    "title": "Clear milestone visibility from farm-gate pickup to hub delivery.",
+    "description": "Select each stage below to inspect how RuralRoute AI structures chain-of-custody checkpoints. Live tracking data connects in Phase 3.",
+    "cta": "Open Tracking Lookup",
+    "stageLabel": "STAGE {{step}}",
+    "responsibleParty": "Responsible Party: {{actor}}",
+    "previewTitle": "LIFECYCLE PREVIEW",
+    "previewNote": "Live telemetry activates once Phase 3 shipment dispatch goes live.",
+    "stages": [
+      {
+        "step": "01",
+        "title": "Manifest Registered",
+        "actor": "Business Owner",
+        "description": "Cargo details, pickup point, and consignee contact recorded under a tracking ID."
+      },
+      {
+        "step": "02",
+        "title": "Quotation Confirmed",
+        "actor": "Transport Provider",
+        "description": "Carrier accepts booking, allocates vehicle capacity, and assigns an operator."
+      },
+      {
+        "step": "03",
+        "title": "Origin Pickup Logged",
+        "actor": "Driver",
+        "description": "Loading verified at rural warehouse, mandi gate, or collection centre."
+      },
+      {
+        "step": "04",
+        "title": "Corridor Transit Milestones",
+        "actor": "Route Dispatch",
+        "description": "Checkpoint progress updated along highway corridors toward destination hub."
+      },
+      {
+        "step": "05",
+        "title": "Delivery Confirmed",
+        "actor": "Consignee & Driver",
+        "description": "Final handoff verified with digital proof of delivery and settlement readiness."
+      }
+    ]
+  },
+  "benefits": {
+    "eyebrow": "BENEFITS FOR BOTH SIDES OF THE CORRIDOR",
+    "title": "Practical operational advantages for rural shippers and fleet operators.",
+    "description": "Every feature is designed around real Indian rural freight workflows—whether you dispatch ten crates a week or manage commercial vehicles across district corridors.",
+    "business": {
+      "eyebrow": "FOR RURAL & SEMI-URBAN BUSINESSES",
+      "title": "Compare transparent quotes and ship without full-truck waste.",
+      "summary": "Built for agricultural cooperatives, food processors, input distributors, and regional wholesalers moving freight between rural clusters and urban markets.",
+      "points": [
+        "Request and compare structured freight quotations in one place",
+        "Consolidate partial shipments onto scheduled corridor departures",
+        "Maintain clear dispatch records and shipment tracking IDs for buyers"
+      ],
+      "cta": "Register as Business Owner"
+    },
+    "provider": {
+      "eyebrow": "FOR TRANSPORT PROVIDERS & FLEETS",
+      "title": "Fill empty return legs and coordinate drivers cleanly.",
+      "summary": "Designed for regional truck owners, fleet managers, and commercial transport operators serving district routes and state highway corridors.",
+      "points": [
+        "Publish corridor availability and quote on compatible nearby cargo",
+        "Reduce unbooked return trips after completing inbound town deliveries",
+        "Assign drivers to structured multi-stop pickup sequences without phone chaos"
+      ],
+      "cta": "List Your Fleet"
+    }
+  },
+  "cta": {
+    "eyebrow": "ABOUT RURALROUTE AI · GET STARTED",
+    "title": "Built to bring reliable digital freight infrastructure to rural and semi-urban India.",
+    "description": "Select your operational role—Business owner, Transport provider, or Driver—to create your verified account and access your role workspace.",
+    "getStarted": "Get Started",
+    "driverOnboarding": "Driver Onboarding",
+    "signIn": "Sign In"
+  },
+  "trackPage": {
+    "badge": "SHIPMENT TRACKING",
+    "title": "Track RuralRoute Shipment Status",
+    "subtitle": "Look up manifest dispatch milestones and proof-of-delivery checkpoints across connected rural corridors.",
+    "inputLabel": "Shipment or Waybill ID",
+    "inputPlaceholder": "e.g. RR-MH04-102",
+    "submitButton": "Check status",
+    "emptyError": "Enter a shipment or waybill ID to query.",
+    "alertTitleWithId": "Live tracking is not yet active for \"{{id}}\"",
+    "alertTitleNoId": "Live shipment tracking is not yet connected",
+    "alertBody": "Authentication and user profiles are active in Phase 2. Real-time shipment lookup, carrier GPS updates, and booking manifests connect in Phase 3. No simulated tracking telemetry is displayed here.",
+    "lifecycleHeading": "PLANNED MILESTONE LIFECYCLE",
+    "backButton": "Back to landing page",
+    "registerButton": "Create account"
+  },
+  "roles": {
+    "selectorLegend": "Select operational role",
+    "BUSINESS_OWNER": {
+      "label": "Business Owner",
+      "tagline": "Book scheduled cargo & compare freight quotes",
+      "description": "For agricultural cooperatives, FPOs, cold-storage operators, regional manufacturers, and rural merchants shipping freight along regional corridors.",
+      "capabilities": [
+        "Publish pallet or partial-load shipment requests",
+        "Compare structured corridor freight quotations",
+        "Track chain-of-custody and digital proof of delivery"
+      ]
+    },
+    "TRANSPORT_PROVIDER": {
+      "label": "Transport Provider",
+      "tagline": "Fill return legs & manage fleet capacity",
+      "description": "For regional fleet owners, transport agencies, and commercial vehicle operators seeking reliable outbound and backhaul loads.",
+      "capabilities": [
+        "Publish scheduled corridor capacity and return legs",
+        "Quote on compatible multi-stop rural freight requests",
+        "Assign drivers and monitor pickup milestones"
+      ]
+    },
+    "DRIVER": {
+      "label": "Driver",
+      "tagline": "Execute rural pickup & delivery runs",
+      "description": "For commercial drivers handling farm-gate pickups, mandi handoffs, and verified proof-of-delivery across rural and semi-urban routes.",
+      "capabilities": [
+        "Receive structured multi-stop pickup sequences",
+        "Log loading and delivery confirmation checkpoints",
+        "Report rural road conditions and gate updates"
+      ]
+    },
+    "ADMIN": {
+      "label": "Platform Administrator",
+      "tagline": "Governance, verification & security oversight"
+    }
+  },
+  "auth": {
+    "asideEyebrow": "ROLE-BASED CORRIDOR ACCESS",
+    "asideTitle": "One freight platform built for shippers, transport providers, and drivers.",
+    "asideDescription": "Authenticated access routes each participant directly to their authorised operational dashboard with persistent language preferences.",
+    "securityTitle": "Role-enforced access control",
+    "securityDescription": "Accounts authenticate through Firebase Auth and store role permissions in Firestore protected by strict security rules. Admin accounts cannot be self-registered.",
+    "firebaseNoticeTitle": "Firebase Environment Configuration Required",
+    "firebaseNoticeBody": "Add your Firebase project credentials to .env.local (VITE_FIREBASE_*) to enable live registration, sign-in, password reset, and Firestore profiles.",
+    "login": {
+      "pageTitle": "Sign In · RuralRoute AI",
+      "heading": "Sign in to RuralRoute AI",
+      "subtitle": "Enter your email and password to access your authorised corridor workspace.",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "dispatch@cooperative.org",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your account password",
+      "forgotPasswordLink": "Forgot password?",
+      "submit": "Sign In",
+      "submitting": "Signing in...",
+      "errorTitle": "Sign-in failed",
+      "alternateLabel": "New to RuralRoute AI?",
+      "alternateLink": "Create an account"
+    },
+    "register": {
+      "pageTitle": "Create Account · RuralRoute AI",
+      "heading": "Create your RuralRoute account",
+      "subtitle": "Select your role and complete the operational profile details below.",
+      "workspaceScope": "{{role}} workspace scope",
+      "adminPolicyNote": "Administrator accounts are provisioned securely by platform governance and are never available through public registration.",
+      "fullNameLabel": "Full name",
+      "fullNamePlaceholder": "e.g. Asha Kulkarni",
+      "phoneLabel": "Contact phone",
+      "phonePlaceholder": "+91 98765 43210",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "operations@ruralcorridor.org",
+      "passwordLabel": "Create password",
+      "passwordPlaceholder": "Minimum 8 characters",
+      "passwordHelper": "Secured via Firebase Authentication with minimum 8 characters.",
+      "businessNameLabel": "Business or cooperative name",
+      "businessNamePlaceholder": "e.g. Sahyadri Harvest Cooperative",
+      "businessLocationLabel": "Business location (village / town / district)",
+      "businessLocationPlaceholder": "e.g. Niphad, Nashik District, Maharashtra",
+      "companyNameLabel": "Transport company or fleet name",
+      "companyNamePlaceholder": "e.g. Deccan Corridor Logistics",
+      "operatingLocationsLabel": "Operating corridors & district hubs",
+      "operatingLocationsPlaceholder": "e.g. Nashik - Pune - Ahmednagar",
+      "verificationInfoLabel": "Business verification info (GSTIN / Permit / Reg. No.)",
+      "verificationInfoPlaceholder": "e.g. MH-TRN-2026-8841 or GSTIN",
+      "licenseNumberLabel": "Commercial driving license number",
+      "licenseNumberPlaceholder": "e.g. MH15 20190045123",
+      "providerAssociationLabel": "Affiliated transport provider (optional)",
+      "providerAssociationPlaceholder": "e.g. Deccan Corridor Logistics or Independent",
+      "submit": "Create {{role}} account",
+      "submitting": "Creating account...",
+      "errorTitle": "Registration failed",
+      "alternateLabel": "Already registered?",
+      "alternateLink": "Sign in instead"
+    },
+    "reset": {
+      "pageTitle": "Reset Password · RuralRoute AI",
+      "heading": "Reset your password",
+      "subtitle": "Enter the email associated with your RuralRoute AI account and we will send a password reset link.",
+      "emailLabel": "Account email address",
+      "emailPlaceholder": "dispatch@cooperative.org",
+      "submit": "Send reset link",
+      "submitting": "Sending reset link...",
+      "successTitle": "Password reset email sent",
+      "successMessage": "If an account exists for this email address, a password reset link has been sent. Check your inbox and spam folder.",
+      "errorTitle": "Reset request failed",
+      "backToLogin": "Return to Sign In",
+      "alternateLabel": "Remembered your password?",
+      "alternateLink": "Sign in"
+    },
+    "errors": {
+      "invalidCredentials": "Invalid email or password. Please verify your credentials and try again.",
+      "emailInUse": "An account with this email address is already registered.",
+      "weakPassword": "Password is too weak. Please use at least 8 characters.",
+      "tooManyRequests": "Too many failed attempts. Please wait a few minutes and try again.",
+      "networkError": "Network error while reaching Firebase Authentication. Check your connection.",
+      "notConfigured": "Firebase Authentication is not configured yet. Add VITE_FIREBASE_* values in .env.local.",
+      "profileMissing": "Your login succeeded, but your Firestore user profile could not be found.",
+      "adminBlocked": "Admin accounts cannot be created through public registration.",
+      "missingCredentials": "Please enter both email and password.",
+      "unexpected": "Unable to complete the request. Please try again."
+    }
+  },
+  "validation": {
+    "emailRequired": "Email address is required.",
+    "emailInvalid": "Enter a valid email address.",
+    "passwordRequired": "Password is required.",
+    "passwordMinLength": "Password must be at least {{min}} characters.",
+    "phoneRequired": "Contact phone number is required.",
+    "phoneInvalid": "Enter a valid phone number (7 to 20 digits/characters).",
+    "fieldRequired": "{{field}} is required.",
+    "fieldMinLength": "{{field}} must be at least {{min}} characters.",
+    "fields": {
+      "fullName": "Full name",
+      "businessName": "Business name",
+      "businessLocation": "Business location",
+      "companyName": "Company name",
+      "operatingLocations": "Operating locations",
+      "businessVerificationInfo": "Business verification information",
+      "licenseNumber": "Commercial driving license number"
+    }
+  },
+  "dashboard": {
+    "workspaceLabel": "Authorised Role Workspace",
+    "signedInAs": "Signed in as",
+    "profileCardTitle": "Firestore Account Profile",
+    "fields": {
+      "uid": "User ID",
+      "email": "Email",
+      "phone": "Phone",
+      "role": "Assigned Role",
+      "language": "Preferred Language",
+      "status": "Account Status"
+    },
+    "roleDetailsTitle": "Operational Profile Details",
+    "phase2NoticeTitle": "Phase 2 Authentication & Profile Active",
+    "phase2NoticeBody": "Your account session, Firestore profile, role-based access guard, and multilingual preference sync are active. Marketplace operations unlock in Phase 3.",
+    "business": {
+      "pageTitle": "Business Owner Dashboard · RuralRoute AI",
+      "title": "Business Owner Dispatch Workspace",
+      "subtitle": "Manage cargo shipment requests, compare carrier quotes, and track rural-to-hub deliveries.",
+      "businessName": "Business Name",
+      "businessLocation": "Business Location",
+      "modulesTitle": "Phase 3 Business Modules (Foundation Ready)",
+      "modules": [
+        {
+          "title": "Cargo Load Requests",
+          "description": "Create palletised or partial-load dispatch requests from your village or town depot."
+        },
+        {
+          "title": "Quotation Comparison",
+          "description": "Compare verified regional carrier rates and scheduled corridor departure windows."
+        },
+        {
+          "title": "Shipment Tracking & POD",
+          "description": "Monitor pickup confirmation, highway transit checkpoints, and buyer proof of delivery."
+        }
+      ]
+    },
+    "provider": {
+      "pageTitle": "Transport Provider Dashboard · RuralRoute AI",
+      "title": "Transport Provider Fleet Workspace",
+      "subtitle": "Manage regional vehicles, publish return-leg capacity, quote on rural freight, and assign drivers.",
+      "companyName": "Company Name",
+      "operatingLocations": "Operating Locations",
+      "verificationInfo": "Verification Info",
+      "modulesTitle": "Phase 3 Provider Modules (Foundation Ready)",
+      "modules": [
+        {
+          "title": "Fleet & Vehicle Registry",
+          "description": "Register vehicle capacities, body types, and rural road suitability across your fleet."
+        },
+        {
+          "title": "Corridor Quotes & Backhauls",
+          "description": "Respond to nearby cargo requests and fill empty return legs along active corridors."
+        },
+        {
+          "title": "Driver Dispatch Assignment",
+          "description": "Assign verified drivers to consolidated multi-stop pickup runs."
+        }
+      ]
+    },
+    "driver": {
+      "pageTitle": "Driver Dashboard · RuralRoute AI",
+      "title": "Corridor Driver Execution Workspace",
+      "subtitle": "View assigned pickup sequences, rural route checkpoints, and proof-of-delivery handoffs.",
+      "licenseNumber": "License Number",
+      "providerAssociation": "Provider Association",
+      "independent": "Independent / Not specified",
+      "modulesTitle": "Phase 3 Driver Modules (Foundation Ready)",
+      "modules": [
+        {
+          "title": "Assigned Route Manifests",
+          "description": "Follow step-by-step farm-gate, mandi, and hub loading instructions."
+        },
+        {
+          "title": "Milestone Check-ins",
+          "description": "Record departure, pickup completion, and corridor delay notes."
+        },
+        {
+          "title": "Proof of Delivery",
+          "description": "Capture consignee delivery confirmation at destination hubs."
+        }
+      ]
+    },
+    "admin": {
+      "pageTitle": "Admin Dashboard · RuralRoute AI",
+      "title": "Platform Governance & Verification Console",
+      "subtitle": "Oversee carrier verifications, role permissions, corridor compliance, and system health.",
+      "securityBadge": "ADMIN-ONLY ROUTE · PROTECTED BY FIRESTORE RULES & CUSTOM CLAIMS",
+      "modulesTitle": "Phase 3 Governance Modules (Foundation Ready)",
+      "modules": [
+        {
+          "title": "Carrier Verification Queue",
+          "description": "Review transport provider business documents and fleet permit details."
+        },
+        {
+          "title": "Role & Account Governance",
+          "description": "Manage account statuses and securely provision administrative permissions."
+        },
+        {
+          "title": "Corridor Audit & Safety",
+          "description": "Monitor dispute resolution, compliance logs, and regional service coverage."
+        }
+      ]
+    },
+    "unauthorized": {
+      "pageTitle": "Access Restricted · RuralRoute AI",
+      "eyebrow": "AUTHORISATION REQUIRED",
+      "title": "You do not have permission to view this role workspace.",
+      "description": "Your account is signed in with the role \"{{role}}\". Role-based routing restricts access to dashboards outside your assigned role.",
+      "returnToOwnDashboard": "Open my {{role}} dashboard",
+      "switchAccount": "Sign in with another account"
+    },
+    "notFound": {
+      "pageTitle": "Page Not Found · RuralRoute AI",
+      "eyebrow": "ROUTE 404",
+      "title": "This page could not be found.",
+      "description": "The link you followed may have moved or does not exist."
+    }
+  },
+  "marketplace": {
+    "successTitle": "Action completed",
+    "errors": {
+      "unexpected": "Unable to complete request. Please try again.",
+      "loadFailed": "Unable to load marketplace records from Firestore.",
+      "actionFailed": "Request could not be completed",
+      "validationTitle": "Please check your inputs"
+    },
+    "validation": {
+      "completeRequiredFields": "Complete all required fields before submitting.",
+      "invalidWeight": "Enter a valid cargo weight greater than 0 kg.",
+      "invalidCapacity": "Enter a valid maximum load capacity greater than 0 kg.",
+      "invalidDimensions": "Length, width, and height must all be greater than 0 cm.",
+      "invalidPackages": "Number of packages must be a whole number of at least 1.",
+      "deadlineBeforePickup": "Delivery deadline cannot be earlier than the pickup date.",
+      "invalidPrice": "Enter a valid quoted price greater than ₹0 and non-negative additional charges."
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "saveDraft": "Save as Draft",
+      "saveChanges": "Save Changes",
+      "publishShipment": "Publish to Marketplace",
+      "editShipment": "Edit Shipment",
+      "cancelShipment": "Cancel Shipment",
+      "keepShipment": "Keep Shipment",
+      "keepBooking": "Keep Booking",
+      "confirmCancel": "Confirm Cancellation",
+      "viewDetails": "View Details",
+      "close": "Close",
+      "refresh": "Refresh"
+    },
+    "categories": {
+      "agricultural_produce": "Fresh Agricultural Produce",
+      "grains_pulses": "Grains & Pulses",
+      "dairy_perishables": "Dairy & Perishables",
+      "packaged_food": "Packaged Food & Beverages",
+      "agri_inputs": "Seeds, Fertiliser & Agri Inputs",
+      "textiles_handicrafts": "Textiles & Handicrafts",
+      "construction_hardware": "Construction & Hardware",
+      "general_merchandise": "General Rural Merchandise"
+    },
+    "loadTypes": {
+      "full_load": "Full Truck Load (FTL)",
+      "partial_load": "Partial Load (PTL)"
+    },
+    "vehicleTypes": {
+      "mini_pickup": "Mini Pickup (1–1.5 Ton)",
+      "lcv": "Light Commercial Vehicle (LCV)",
+      "icv": "Intermediate Commercial Vehicle (ICV)",
+      "closed_body": "Closed Body Container Truck",
+      "open_truck": "Open Body Heavy Truck",
+      "refrigerated": "Refrigerated / Cold-Chain Van"
+    },
+    "fuelTypes": {
+      "diesel": "Diesel",
+      "cng": "CNG",
+      "petrol": "Petrol",
+      "electric": "Electric"
+    },
+    "statuses": {
+      "shipment": {
+        "draft": "Draft",
+        "open": "Open",
+        "quotation_received": "Quotes Received",
+        "booked": "Booked",
+        "in_transit": "In Transit",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      },
+      "quotation": {
+        "pending": "Pending",
+        "accepted": "Accepted",
+        "rejected": "Rejected",
+        "withdrawn": "Withdrawn"
+      },
+      "booking": {
+        "confirmed": "Confirmed",
+        "provider_assigned": "Provider Assigned",
+        "picked_up": "Picked Up",
+        "in_transit": "In Transit",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      },
+      "verification": {
+        "pending": "Pending Verification",
+        "verified": "Verified Provider",
+        "rejected": "Verification Rejected"
+      },
+      "vehicle": {
+        "available": "Available",
+        "assigned": "Assigned",
+        "maintenance": "Maintenance",
+        "inactive": "Inactive"
+      }
+    },
+    "filters": {
+      "search": "Search",
+      "status": "Status",
+      "allStatuses": "All Statuses",
+      "allVehicles": "All Vehicle Types",
+      "allCategories": "All Cargo Categories",
+      "sortBy": "Sort by",
+      "sortNewest": "Newest First",
+      "sortPickupSoonest": "Earliest Pickup Date",
+      "sortWeightDesc": "Highest Cargo Weight",
+      "noMatchesTitle": "No matching shipments found",
+      "noMatchesBody": "Try clearing or adjusting your search query and status filter."
+    },
+    "fields": {
+      "shipment": "Shipment",
+      "shipmentTitle": "Shipment Title",
+      "cargo": "Cargo",
+      "cargoCategory": "Cargo Category",
+      "cargoDescription": "Cargo Description",
+      "loadType": "Load Type",
+      "requiredVehicleType": "Required Vehicle Type",
+      "vehicleType": "Vehicle Type",
+      "pickup": "Pickup Location",
+      "destination": "Destination Location",
+      "pickupAddress": "Pickup Street / Gate Address",
+      "destinationAddress": "Destination Street / Hub Address",
+      "villageTown": "Village / Town",
+      "district": "District",
+      "state": "State",
+      "weightKg": "Cargo Weight (kg)",
+      "lengthCm": "Length (cm)",
+      "widthCm": "Width (cm)",
+      "heightCm": "Height (cm)",
+      "dimensions": "Dimensions (L × W × H)",
+      "packageCount": "Packages",
+      "pickupDate": "Pickup Date",
+      "deliveryDeadline": "Delivery Deadline",
+      "specialHandling": "Special Handling Requirements",
+      "contactPerson": "Contact Person",
+      "contactPhone": "Contact Phone",
+      "route": "Route",
+      "dates": "Pickup / Deadline",
+      "quotations": "Quotations",
+      "status": "Status",
+      "actions": "Actions",
+      "action": "Action",
+      "provider": "Transport Provider",
+      "vehicle": "Vehicle",
+      "schedule": "Estimated Schedule",
+      "pricingBreakdown": "Pricing Breakdown",
+      "message": "Provider Message",
+      "offeredPrice": "Offered Base Freight",
+      "offeredPriceINR": "Offered Base Freight (₹)",
+      "additionalCharges": "Additional Charges",
+      "additionalChargesINR": "Additional Charges (₹)",
+      "totalPrice": "Total Agreed Price",
+      "estimatedPickup": "Estimated Pickup Date",
+      "estimatedDelivery": "Estimated Delivery Date",
+      "pickupShort": "Pickup",
+      "deliveryShort": "Delivery",
+      "baseShort": "Base",
+      "extraShort": "Extra",
+      "ratingValue": "Rating: {{rating}} / 5",
+      "bookingCode": "Booking ID",
+      "providerVehicle": "Provider & Vehicle",
+      "agreedPrice": "Agreed Price"
+    },
+    "placeholders": {
+      "shipmentTitle": "e.g. 40 Crates Red Onions to Pune APMC",
+      "cargoDescription": "Describe packaging, moisture/ventilation needs, and loading access.",
+      "specialHandling": "e.g. Keep dry, ventilated tarpaulin, morning loading bay"
+    },
+    "business": {
+      "summary": {
+        "totalShipments": "Total Shipments",
+        "pendingQuotes": "Pending Quotes",
+        "activeBookings": "Active Bookings",
+        "businessName": "Business Account"
+      },
+      "tabs": {
+        "shipments": "Shipments",
+        "bookings": "Bookings",
+        "intelligence": "Route & Cost Intelligence",
+        "profile": "Account Profile"
+      },
+      "actions": {
+        "createShipment": "New Cargo Shipment",
+        "compareQuotations": "Compare Quotations",
+        "selectAndBook": "Select & Review Booking"
+      },
+      "searchPlaceholder": "Search by Shipment ID or destination town/district...",
+      "emptyShipmentsTitle": "No cargo shipments yet",
+      "emptyShipmentsBody": "Create your first shipment request as a draft or publish it directly to verified regional transport providers.",
+      "emptyBookingsTitle": "No confirmed bookings yet",
+      "emptyBookingsBody": "Compare quotations on an open shipment and confirm a carrier to create your booking.",
+      "quotationCountLabel": "{{count}} quotation(s) received",
+      "form": {
+        "createTitle": "Create Cargo Shipment Request",
+        "editTitle": "Edit Cargo Shipment Request",
+        "subtitle": "Public route and cargo details are visible to transport providers; street addresses and contact numbers stay private until booked.",
+        "privateAddressHint": "Kept private until a transport provider is booked.",
+        "sections": {
+          "cargo": "Cargo & Load Specifications",
+          "pickup": "Pickup Origin",
+          "destination": "Destination Hub",
+          "measurementsSchedule": "Measurements, Schedule & Handling",
+          "contact": "Private Dispatch Contact"
+        }
+      },
+      "quotations": {
+        "modalTitle": "Compare Quotations · {{code}}",
+        "empty": "No quotations have been submitted for this shipment yet.",
+        "countNote": "Showing {{count}} submitted quotation(s) for comparison.",
+        "sortLowestPrice": "Lowest Total Price",
+        "sortEarliestPickup": "Earliest Pickup Date"
+      },
+      "bookingConfirm": {
+        "eyebrow": "FINAL BOOKING CONFIRMATION",
+        "title": "Review Selected Provider, Vehicle & Total Price",
+        "backToComparison": "Back to quotation list",
+        "providerVehicle": "Selected Provider & Vehicle",
+        "priceSummary": "Complete Price Breakdown",
+        "noPaymentTitle": "Payment Collection Not Enabled Yet",
+        "noPaymentBody": "Confirming creates the booking record in Firestore, locks this shipment from duplicate bookings, and rejects other pending quotes. No online payment is charged here.",
+        "confirmButton": "Confirm Booking"
+      },
+      "cancelDialog": {
+        "title": "Cancel Shipment Request?",
+        "description": "Cancelling {{code}} removes it from the open marketplace so providers can no longer submit quotations."
+      },
+      "cancelBookingDialog": {
+        "title": "Cancel Confirmed Booking?",
+        "description": "Cancelling booking {{code}} will also mark the linked shipment as cancelled."
+      },
+      "messages": {
+        "shipmentDraftSaved": "Shipment saved as draft.",
+        "shipmentPublished": "Shipment published to the transport marketplace.",
+        "shipmentUpdated": "Shipment details updated.",
+        "shipmentCancelled": "Shipment cancelled.",
+        "bookingConfirmed": "Booking confirmed! Shipment and quotation statuses have been updated atomically.",
+        "bookingCancelled": "Booking cancelled."
+      }
+    },
+    "provider": {
+      "summary": {
+        "openCargo": "Eligible Cargo",
+        "pendingQuotes": "Pending Quotes",
+        "activeVehicles": "Active Vehicles",
+        "verification": "Provider Verification"
+      },
+      "tabs": {
+        "marketplace": "Cargo Marketplace",
+        "planner": "Route & Cost Planner",
+        "returnLoads": "Return Loads",
+        "quotations": "My Quotations",
+        "bookings": "Confirmed Bookings",
+        "vehicles": "Fleet Vehicles",
+        "profile": "Provider Profile"
+      },
+      "actions": {
+        "submitQuote": "Submit Quotation",
+        "editQuote": "Edit Quote",
+        "withdrawQuote": "Withdraw Quote",
+        "dispatchDetails": "Dispatch Contact",
+        "assignDriver": "Assign Driver",
+        "advanceTo": {
+          "provider_assigned": "Mark Fleet Assigned",
+          "picked_up": "Mark Picked Up",
+          "in_transit": "Start Transit",
+          "delivered": "Mark Delivered"
+        }
+      },
+      "profile": {
+        "title": "Transport Provider Company Profile",
+        "verificationNote": "New provider profiles start as Pending Verification. Only an authorised RuralRoute Admin can mark a provider as Verified.",
+        "companyName": "Company Name",
+        "ownerName": "Owner / Managing Director",
+        "phone": "Business Phone",
+        "email": "Business Email",
+        "businessAddress": "Registered Office / Yard Address",
+        "serviceAreas": "Service Areas",
+        "serviceAreasHint": "Separate districts or corridors with commas.",
+        "transportCategories": "Supported Cargo Categories",
+        "companyDescription": "Company Description",
+        "companyDescriptionPlaceholder": "Describe fleet strengths, recurring corridors, and handling experience.",
+        "registerButton": "Save Provider Profile",
+        "selectCategoryError": "Select at least one transport cargo category."
+      },
+      "vehicles": {
+        "subtitle": "Register and manage vehicles used when quoting on rural cargo shipments.",
+        "addTitle": "Register Fleet Vehicle",
+        "editTitle": "Edit Fleet Vehicle",
+        "addButton": "Add Vehicle",
+        "registrationNumber": "Registration Number",
+        "maxCapacityKg": "Max Capacity (kg)",
+        "fuelType": "Fuel Type",
+        "serviceArea": "Primary Service Area",
+        "availabilityStatus": "Availability Status",
+        "activeCheckbox": "Vehicle is active and eligible for quotation submissions",
+        "deactivate": "Deactivate vehicle",
+        "activate": "Activate vehicle",
+        "emptyTitle": "No vehicles registered yet",
+        "emptyBody": "Add at least one active vehicle with load capacity details before quoting on shipments."
+      },
+      "marketplace": {
+        "profileMissingTitle": "Complete Your Provider Profile First",
+        "profileMissingBody": "Register your transport company profile before submitting quotations.",
+        "noVehicleTitle": "Register an Active Vehicle",
+        "noVehicleBody": "You need at least one active vehicle matching cargo capacity to submit quotations.",
+        "searchPlaceholder": "Search Shipment ID, pickup or destination district...",
+        "emptyTitle": "No eligible cargo requests right now",
+        "emptyBody": "Open and quotation-eligible shipments from business owners will appear here."
+      },
+      "quotations": {
+        "submitTitle": "Submit Quotation · {{code}}",
+        "editTitle": "Edit Quotation · {{code}}",
+        "listSubtitle": "Track all submitted quotations. Pending quotes can be edited or withdrawn before acceptance.",
+        "profileRequired": "Please save your Provider Profile before submitting a quotation.",
+        "noVehicleTitle": "No Eligible Vehicle Available",
+        "noEligibleVehicle": "No active vehicle in your fleet meets the required cargo weight.",
+        "selectVehicle": "Select Eligible Vehicle",
+        "vehicleTypeNoticeTitle": "Vehicle Type Difference",
+        "vehicleTypeNoticeBody": "The shipper requested {{requested}}, while you selected {{selected}}. Mention any handling compatibility notes in your message.",
+        "messagePlaceholder": "Specify loading window, tarpaulin/crate support, or corridor notes.",
+        "submitButton": "Submit Quotation",
+        "emptyTitle": "No quotations submitted yet",
+        "emptyBody": "Browse the Cargo Marketplace tab to submit your first quotation."
+      },
+      "bookings": {
+        "emptyTitle": "No confirmed bookings yet",
+        "emptyBody": "Once a business owner accepts one of your quotations, the confirmed booking appears here.",
+        "dispatchContactHeading": "Revealed Pickup & Destination Contact",
+        "contactUnavailable": "Private contact details could not be loaded for this booking."
+      },
+      "withdrawDialog": {
+        "title": "Withdraw Pending Quotation?",
+        "description": "Withdrawing your quotation for {{code}} marks it as withdrawn so it cannot be booked."
+      },
+      "messages": {
+        "profileSaved": "Transport provider profile saved.",
+        "vehicleAdded": "Vehicle registered to your fleet.",
+        "vehicleUpdated": "Vehicle details updated.",
+        "vehicleDeactivated": "Vehicle deactivated.",
+        "vehicleActivated": "Vehicle activated.",
+        "quotationSubmitted": "Quotation submitted successfully.",
+        "quotationUpdated": "Quotation updated.",
+        "quotationWithdrawn": "Quotation withdrawn.",
+        "bookingUpdated": "Booking milestone updated.",
+        "driverAssigned": "Driver assigned to booking."
+      },
+      "assignDriverModal": {
+        "title": "Assign Corridor Driver",
+        "selectLabel": "Select Available Registered Driver",
+        "selectDriverError": "Select a registered driver before confirming assignment.",
+        "emptyTitle": "No available drivers in roster",
+        "emptyBody": "Ask your driver to sign in or register as a Driver on RuralRoute AI and mark themselves available."
+      }
+    },
+    "driver": {
+      "assignedLabel": "Driver",
+      "summary": {
+        "assignedTrips": "Assigned Trips",
+        "activeTransit": "In-Transit / Picked Up",
+        "deliveredTrips": "Delivered Trips"
+      },
+      "tabs": {
+        "trips": "Assigned Corridor Trips",
+        "routeMap": "Corridor Route Map",
+        "profile": "Driver Credentials"
+      },
+      "emptyTripsTitle": "No trips assigned to you yet",
+      "emptyTripsBody": "Once a Transport Provider assigns you to a confirmed booking, your trip manifest, gate contacts, and milestone actions appear here.",
+      "selectTripLabel": "Select Assigned Trip",
+      "loadRouteButton": "Load OSRM Corridor Route",
+      "profileTitle": "Driver Corridor Roster Profile",
+      "profileHint": "Transport Providers can assign confirmed dispatches to you while your status is marked Available.",
+      "availableBadge": "AVAILABLE FOR DISPATCH",
+      "unavailableBadge": "UNAVAILABLE",
+      "markAvailable": "Mark Available",
+      "markUnavailable": "Mark Unavailable",
+      "messages": {
+        "milestoneUpdated": "Trip milestone updated across booking and shipment.",
+        "availabilityUpdated": "Driver availability status updated."
+      }
+    },
+    "admin": {
+      "verificationQueueTitle": "Transport Provider Verification Queue",
+      "verificationQueueSubtitle": "Review registered transport companies and approve or reject verification status.",
+      "emptyProviders": "No transport provider profiles have been registered yet.",
+      "verifyButton": "Verify",
+      "rejectButton": "Reject",
+      "verifiedToast": "Provider marked as verified.",
+      "rejectedToast": "Provider verification marked as rejected."
+    }
+  },
+  "assistant": {
+    "buttonLabel": "AI Assistant",
+    "signInRequiredTag": "SIGN IN",
+    "previewTag": "PREVIEW",
+    "liveTag": "GEMINI LIVE",
+    "windowTitle": "RuralRoute AI Logistics Assistant",
+    "windowSubtitle": "Gemini Architecture · Multilingual Ready",
+    "closeLabel": "Close assistant",
+    "disclaimer": "Preview Interface Only: Backend Cloud Functions URL (VITE_API_BASE_URL) is not configured yet. No Gemini API key is stored in the browser, and estimates are never fabricated here.",
+    "connectedDisclaimer": "Grounded Gemini Logistics Assistant: Executes server-side OSRM route calculations, transparent cost breakdowns, consolidation checks, and return-load matching via authenticated Cloud Functions. All costs remain non-binding estimates.",
+    "welcomeMessage": "Hello! Select a shipment or ask in English, Telugu, or Hindi. Connect VITE_API_BASE_URL to enable live backend Gemini tool execution for OSRM routing, transparent cost estimation, consolidation, and return loads.",
+    "connectedWelcomeMessage": "Hello! I am connected to RuralRoute AI's backend route and cost tools. Ask me in English, Telugu, or Hindi to calculate OSRM routes, estimate transport expenses, compare route options, check compatible load consolidations, or search empty return loads.",
+    "authRequiredMessage": "Please sign in with your RuralRoute AI account to use the backend Gemini Logistics Assistant.",
+    "forbiddenMessage": "Your current account role is not authorized to perform that action.",
+    "backendErrorMessage": "Unable to reach the backend logistics assistant right now. Check your connection or backend URL and try again.",
+    "quickActionsTitle": "Sample Logistics Capabilities",
+    "quickActions": [
+      {
+        "id": "find-providers",
+        "label": "Search transport providers",
+        "prompt": "Find transport providers available from Nashik Cluster to Pune APMC."
+      },
+      {
+        "id": "compare-quotes",
+        "label": "Compare freight quotes",
+        "prompt": "Compare freight quotations for 2 tons of crated produce."
+      },
+      {
+        "id": "track-shipment",
+        "label": "Check shipment status",
+        "prompt": "Look up milestone status for shipment ID RR-MH04-102."
+      },
+      {
+        "id": "route-estimate",
+        "label": "Plan rural route",
+        "prompt": "Calculate multi-stop corridor sequence for 3 mandi pickups."
+      }
+    ],
+    "inputPlaceholder": "Ask about providers, quotes, routes, or shipments...",
+    "sendLabel": "Send message",
+    "previewResponse": "Backend AI tools are not yet connected (VITE_API_BASE_URL unset). Your prompt \"{{query}}\" was received in {{language}}. Use the Route & Cost tabs directly for live OSRM routing and transparent cost formulas, or deploy Cloud Functions and set VITE_API_BASE_URL to enable server-side Gemini tools."
+  },
+  "intelligenceUI": {
+    "map": {
+      "pickupMarker": "Pickup",
+      "destinationMarker": "Destination"
+    },
+    "cost": {
+      "breakdownTitle": "Transparent Transport Cost Breakdown",
+      "notBindingQuote": "Indicative operating estimate — non-binding and separate from verified carrier quotations.",
+      "fuelConsumption": "Est. Fuel Usage",
+      "costPerKm": "Est. Cost / km",
+      "costPerKg": "Est. Cost / kg",
+      "fuelRateUsed": "Fuel Rate Used",
+      "expenseItem": "Expense Component",
+      "sourceType": "Data Source",
+      "amount": "Amount",
+      "totalEstimated": "Total Estimated Operating Cost",
+      "unavailable": "Not available",
+      "fuelSourceLabel": "Fuel Price Source",
+      "historicalRangeLabel": "Observed Accepted Quote Range",
+      "noHistoricalRange": "Not enough completed/accepted comparable shipments (< 3) to compute a verified historical price range.",
+      "missingInfoTitle": "Missing or Assumed Inputs",
+      "optionalTolls": "Optional Toll Fees (₹)",
+      "optionalLoading": "Loading / Unloading (₹)",
+      "lines": {
+        "fuel": "Fuel Expense",
+        "driver_allowance": "Driver Allowance",
+        "toll": "Highway / Plaza Toll Fees",
+        "loading_unloading": "Loading & Unloading Labor",
+        "other": "Other Operating Expenses"
+      },
+      "provenance": {
+        "calculated": "Calculated",
+        "user_provided": "User Entered",
+        "admin_configured": "Admin Rate",
+        "estimated": "Estimated",
+        "unavailable": "Unavailable"
+      },
+      "missingItems": {
+        "toll_fees_not_available_from_osrm": "OSRM does not provide toll booth charges; enter actual tolls if known.",
+        "live_fuel_pump_price_not_connected_using_configured_rate": "Using baseline configured fuel rate rather than a live retail fuel pump API."
+      }
+    },
+    "business": {
+      "noShipmentsTitle": "No Active Shipments for Route Intelligence",
+      "noShipmentsBody": "Create a cargo shipment first to calculate real OSRM road routes, compare cost estimates, or evaluate load consolidation.",
+      "selectShipment": "Select Shipment"
+    },
+    "provider": {
+      "plannerEmpty": "Add at least one fleet vehicle or open marketplace cargo to launch the Route & Cost Planner.",
+      "selectVehicle": "Select Fleet Vehicle",
+      "mileageInput": "Vehicle Mileage (km/unit)",
+      "fuelPriceInput": "Fuel Price Override (₹/unit)",
+      "driverAllowanceInput": "Driver Allowance (₹)",
+      "capacityUtilization": "Vehicle Capacity Utilization",
+      "exceedsCapacityWarning": "Cargo weight exceeds this vehicle's rated max load capacity."
+    },
+    "route": {
+      "calculateButton": "Calculate Route & Cost",
+      "alternativesTitle": "Available Driving Route Options",
+      "ruralWarningsTitle": "Rural Corridor & Data Coverage Notices",
+      "promptHint": "Run Route & Cost Calculation to inspect live OpenStreetMap geometry, turn-by-turn road steps, and itemized expense formulas.",
+      "warnings": {
+        "GEOCODING_LOCALITY_FALLBACK": "Geocoder matched town/district center rather than an exact gate address; verify village approach road.",
+        "TRUCK_RESTRICTIONS_UNVERIFIED": "OSRM driving profile does not verify local bridge weight limits or truck height barriers.",
+        "UNCLASSIFIED_RURAL_SEGMENTS": "Route includes multiple unnamed village or unclassified rural road segments.",
+        "NO_TOLL_DATA_FROM_OSRM": "Toll plaza costs are not included in open routing responses.",
+        "PARTIAL_ROAD_NAMES": "Some intermediate segments have missing OSM road names."
+      }
+    },
+    "consolidation": {
+      "findButton": "Check Load Consolidation",
+      "resultsTitle": "Compatible Load Consolidation Candidates",
+      "approvalNote": "Consolidation requires explicit review and confirmation from shippers and carriers; shipments are never merged automatically.",
+      "previewMap": "Preview Consolidated Route",
+      "proposeButton": "Save Consolidation Proposal",
+      "proposalSaved": "Consolidation proposal saved for review."
+    },
+    "returnLoad": {
+      "title": "Empty Return Trip Optimization",
+      "subtitle": "Identify genuine return-leg cargo along your inbound corridor using a vehicle with confirmed post-delivery availability.",
+      "outboundOrigin": "Outbound Origin City/Town",
+      "originStateOptional": "Origin State (optional)",
+      "outboundDestination": "Outbound Destination City/Town",
+      "destStateOptional": "Destination State (optional)",
+      "availableCapacityKg": "Available Return Capacity (kg)",
+      "returnReadyDate": "Return Availability Date",
+      "confirmAvailabilityLabel": "I confirm this vehicle is physically free for return cargo after outbound unloading.",
+      "searchButton": "Find Compatible Return Loads",
+      "noMatches": "No open marketplace shipments currently match the return corridor and capacity constraints.",
+      "noAvailableVehicle": "No active vehicle available in fleet",
+      "confirmAvailabilityError": "Please confirm vehicle return-leg availability before searching.",
+      "invalidCapacity": "Available return capacity must be greater than 0 kg."
+    },
+    "admin": {
+      "routeCalculations": "Saved Route Calculations",
+      "costEstimates": "Saved Cost Estimates",
+      "consolidations": "Consolidation Proposals",
+      "geminiBackend": "Gemini Backend Endpoints",
+      "settingsTitle": "Logistics Fuel & Operating Baseline Configuration",
+      "settingsSubtitle": "Rates configured here drive transparent cost estimation across all dashboards until per-trip overrides are entered.",
+      "driverAllowancePerDay": "Default Driver Allowance (₹ / day)",
+      "loadingExpenseDefault": "Default Loading / Unloading (₹)",
+      "saveSettingsButton": "Save Baseline Configuration",
+      "settingsSaved": "Logistics cost configuration updated in Firestore.",
+      "recentActivityTitle": "Recent Route Calculation Audit Log"
+    },
+    "errors": {
+      "originGeocode": "Could not resolve pickup location",
+      "destinationGeocode": "Could not resolve destination location",
+      "consolidationGeocodeFailed": "Could not resolve both pickup and destination coordinates on the road network."
+    }
+  }
+}
